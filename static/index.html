@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mescerid - Чат-бот поддержки</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<section class="shop-section">
+    <div class="shop-header">
+        <span class="shop-badge">🛒 MesceridShop — магазин электроники</span>
+        <h1>Популярные товары</h1>
+        <p class="subtitle">Нажмите на товар, чтобы узнать подробности в чате</p>
+    </div>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <span class="badge popular">ХИТ</span>
+            <h3>📱 Iphone 18 Pro</h3>
+            <p>Флагман с отличной камерой и батареей 5000 мАч.</p>
+            <div class="price">45 000 ₽</div>
+            <button class="order-btn" data-product="Iphone 18 Pro">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge sale">СКИДКА</span>
+            <h3>🎧 Наушники Wireless</h3>
+            <p>Беспроводные, с шумоподавлением и 30 часами работы.</p>
+            <div class="price">8 000 ₽</div>
+            <button class="order-btn" data-product="Наушники Wireless">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge new">НОВИНКА</span>
+            <h3>💻 Ноутбук Ultra</h3>
+            <p>Лёгкий ноутбук для работы. 16 ГБ RAM, SSD 512 ГБ.</p>
+            <div class="price">65 000 ₽</div>
+            <button class="order-btn" data-product="Ноутбук Ultra">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge top">ТОП</span>
+            <h3>⌚ Умные часы</h3>
+            <p>Фитнес-трекер с GPS, пульсометром и защитой от воды.</p>
+            <div class="price">12 000 ₽</div>
+            <button class="order-btn" data-product="Умные часы">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge popular">ХИТ</span>
+            <h3>📲 Планшет Air</h3>
+            <p>Тонкий планшет для учёбы и развлечений. 10.9 дюймов.</p>
+            <div class="price">32 000 ₽</div>
+            <button class="order-btn" data-product="Планшет Air">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge new">НОВИНКА</span>
+            <h3>🔊 Колонка Smart</h3>
+            <p>Умная колонка с голосовым помощником и хорошим звуком.</p>
+            <div class="price">6 500 ₽</div>
+            <button class="order-btn" data-product="Колонка Smart">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge sale">СКИДКА</span>
+            <h3>🖱 Игровая мышь</h3>
+            <p>Мышь с RGB-подсветкой и точным сенсором 16000 DPI.</p>
+            <div class="price">3 200 ₽</div>
+            <button class="order-btn" data-product="Игровая мышь">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge top">ТОП</span>
+            <h3>⌨ Клавиатура Mech</h3>
+            <p>Механическая клавиатура с горячей заменой свитчей.</p>
+            <div class="price">7 800 ₽</div>
+            <button class="order-btn" data-product="Клавиатура Mech">Узнать подробнее</button>
+        </div>
+        <div class="product-card">
+            <span class="badge premium">PREMIUM</span>
+            <h3>🖥 Монитор 27"</h3>
+            <p>2K монитор 144 Гц для игр и работы с графикой.</p>
+            <div class="price">28 000 ₽</div>
+            <button class="order-btn" data-product="Монитор 27">Узнать подробнее</button>
+        </div>
+    </div>
+</section>
+
+<!-- Чат -->
+<section class="chat-section">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h3>🤖 Чат-бот поддержки</h3>
+            <div>
+                <button class="clear-btn" id="clear-chat">Очистить чат</button>
+                <button class="clear-btn" id="logout-btn" style="margin-left:6px;">Выйти</button>
+            </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+        </div>
+        <div class="typing-indicator" id="typing-indicator">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712039.png" alt="Бот" class="message-avatar">
+            <span>Бот печатает...</span>
+        </div>
+        <div class="input-container">
+            <input type="text" id="user-input" placeholder="Введите сообщение..." disabled>
+            <button id="send-button" disabled>Отправить</button>
+        </div>
+    </div>
+</section>
+
+<div class="modal-overlay" id="auth-modal">
+    <div class="modal">
+        <h2 id="modal-title">Вход в MesceridShop</h2>
+        <form id="auth-form">
+            <div class="form-group" id="username-group">
+                <label>Имя пользователя</label>
+                <input type="text" id="auth-username" required minlength="3" maxlength="50" pattern="[a-zA-Z0-9_]+">
+            </div>
+            <div class="form-group" id="email-group" style="display:none;">
+                <label>Email</label>
+                <input type="email" id="auth-email">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="auth-password" required minlength="6">
+            </div>
+            <div class="modal-error" id="modal-error"></div>
+            <button type="submit" id="modal-submit">Войти</button>
+            <p class="modal-switch">
+                <span id="switch-text">Нет аккаунта?</span>
+                <a href="#" id="switch-link">Зарегистрироваться</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
